@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Running Coach Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0"
+  }
+}
+</script>
+</head>
+<body class="flex flex-col min-h-screen">
+    
+    <!-- Hero Section -->
+    <main class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+        <div class="mb-8 p-4 bg-blue-600/20 rounded-full text-blue-400 animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
+            Running <span class="text-blue-500">Coach Pro</span>
+        </h1>
+        <p class="text-slate-400 text-lg md:text-xl max-w-md mb-10">
+            Track your training, analyze your performance, and prevent injury with simple, data-driven insights.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 w-full max-w-md">
+            <a href="AnalyticsPanel.html" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-6 rounded-xl transition-all transform hover:scale-105 shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                View Dashboard
+            </a>
+            <a href="HistoryPanel.html" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-4 px-6 rounded-xl transition-all border border-slate-700 flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+                Log Training
+            </a>
+        </div>
+    </main>
+
+    <footer class="p-6 text-center text-slate-500 text-sm">
+        &copy; 2024 Running Coach Pro. Local Storage Version.
+    </footer>
+
+</body>
+</html>
