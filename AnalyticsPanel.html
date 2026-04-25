@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Analytics - Running Coach Pro</title>
+    <title>Running Coach Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="style.css">
@@ -11,72 +11,174 @@
 <body class="flex flex-col min-h-screen">
 
     <!-- Nav -->
-    <nav class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
+    <nav class="bg-slate-800/95 backdrop-blur border-b border-slate-700 sticky top-0 z-50">
         <div class="max-w-5xl mx-auto px-4">
-            <div class="flex items-center justify-between h-16">
-                <a href="index.html" class="flex items-center gap-2 font-bold text-xl text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <div class="flex items-center justify-between h-16 gap-4">
+
+                <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-white shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                     RCP
                 </a>
-                <div class="flex items-center gap-1 bg-slate-900/50 p-1 rounded-lg">
-                    <a href="AnalyticsPanel.html" class="px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium">Analytics</a>
-                    <a href="HistoryPanel.html" class="px-4 py-2 rounded-md text-slate-400 hover:text-white text-sm font-medium transition-colors">History</a>
+
+                <div class="flex items-center gap-1 bg-slate-900/60 p-1 rounded-lg">
+                    <button id="tab-btn-dashboard" onclick="switchTab('dashboard')"
+                        class="px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium transition-all">
+                        Dashboard
+                    </button>
+                    <button id="tab-btn-sessions" onclick="switchTab('sessions')"
+                        class="px-4 py-2 rounded-md text-slate-400 hover:text-white text-sm font-medium transition-all">
+                        Sessions
+                    </button>
                 </div>
+
+                <button id="openModalBtn"
+                    class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-4 rounded-lg flex items-center gap-1.5 text-sm transition-colors shadow-lg shadow-emerald-900/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span class="hidden sm:inline">Log Session</span>
+                </button>
+
             </div>
         </div>
     </nav>
 
-    <!-- Content -->
-    <main class="flex-1 max-w-5xl mx-auto w-full p-4 md:p-8 space-y-6">
+    <!-- ── Tab: Dashboard ── -->
+    <div id="tab-dashboard" class="tab-panel flex-1 max-w-5xl mx-auto w-full p-4 md:p-8 space-y-6">
+
         <header>
-            <h2 class="text-2xl font-bold text-white">Performance Dashboard</h2>
-            <p class="text-slate-400">Overview of your training metrics and trends.</p>
+            <h2 class="text-2xl font-bold text-white">Performance</h2>
+            <p class="text-slate-400 text-sm">Your training at a glance.</p>
         </header>
 
-        <!-- Stat Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
-                <p class="text-slate-400 text-xs uppercase tracking-wider mb-1">Total Distance</p>
+        <!-- Stats Row -->
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 flex flex-col gap-1">
+                <p class="text-slate-400 text-xs uppercase tracking-wider">Total Distance</p>
                 <h3 id="stat-total-dist" class="text-3xl font-bold text-blue-400">--</h3>
             </div>
-            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
-                <p class="text-slate-400 text-xs uppercase tracking-wider mb-1">Avg Pace</p>
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 flex flex-col gap-1">
+                <p class="text-slate-400 text-xs uppercase tracking-wider">Avg Pace</p>
                 <h3 id="stat-avg-pace" class="text-3xl font-bold text-emerald-400">--</h3>
             </div>
-            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
-                <p class="text-slate-400 text-xs uppercase tracking-wider mb-1">Total Sessions</p>
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 flex flex-col gap-1">
+                <p class="text-slate-400 text-xs uppercase tracking-wider">Sessions</p>
                 <h3 id="stat-count" class="text-3xl font-bold text-purple-400">--</h3>
             </div>
         </div>
 
-        <!-- Charts Grid -->
+        <!-- Charts -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Weekly Volume -->
-            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-lg">
-                <h3 class="text-lg font-semibold mb-4 text-slate-200">Recent Volume</h3>
-                <div class="h-64 relative">
-                    <canvas id="volumeChart"></canvas>
-                </div>
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
+                <h3 class="text-base font-semibold mb-4 text-slate-200">Recent Volume</h3>
+                <div class="h-60 relative"><canvas id="volumeChart"></canvas></div>
+            </div>
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
+                <h3 class="text-base font-semibold mb-4 text-slate-200">Activity Split</h3>
+                <div class="h-60 relative"><canvas id="typeChart"></canvas></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Tab: Sessions ── -->
+    <div id="tab-sessions" class="tab-panel hidden flex-1 max-w-5xl mx-auto w-full p-4 md:p-8">
+
+        <header class="mb-6">
+            <h2 class="text-2xl font-bold text-white">Training Log</h2>
+            <p class="text-slate-400 text-sm">All your recorded sessions.</p>
+        </header>
+
+        <div id="history-list" class="space-y-3">
+            <!-- Rendered by script.js -->
+        </div>
+
+    </div>
+
+    <!-- ── Add Session Modal ── -->
+    <div id="addSessionModal" class="modal hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="modal-content bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md shadow-2xl">
+
+            <div class="flex justify-between items-center p-5 border-b border-slate-700">
+                <h2 class="text-lg font-bold text-white">Log Session</h2>
+                <button id="closeModalBtn" class="text-slate-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-slate-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
             </div>
 
-            <!-- Type Dist -->
-            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-lg">
-                <h3 class="text-lg font-semibold mb-4 text-slate-200">Activity Split</h3>
-                <div class="h-64 relative">
-                    <canvas id="typeChart"></canvas>
+            <form id="sessionForm" class="p-5 space-y-4">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Date</label>
+                        <input type="date" id="dateInput"
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-sm focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Type</label>
+                        <select id="typeInput"
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option value="Run">Run</option>
+                            <option value="Futsal">Futsal</option>
+                            <option value="Pedicab">Pedicab</option>
+                        </select>
+                    </div>
                 </div>
-            </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Distance (km)</label>
+                        <input type="number" step="0.1" id="distInput" placeholder="0.0"
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-sm focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Time (min)</label>
+                        <input type="number" id="timeInput" placeholder="0"
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-sm focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1.5">Intensity (RPE)</label>
+                    <input type="range" min="1" max="10" value="5" id="rpeInput"
+                        class="w-full accent-blue-500 h-2 rounded-lg appearance-none">
+                    <div class="flex justify-between text-xs text-slate-500 mt-1.5">
+                        <span>Easy</span>
+                        <span id="rpeValue" class="text-white font-bold">5</span>
+                        <span>Max</span>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-lg transition-colors">
+                    Save Session
+                </button>
+
+            </form>
         </div>
-        
-        <!-- Call to Action -->
-        <div class="text-center pt-8">
-            <a href="HistoryPanel.html" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium">
-                View detailed session logs 
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-        </div>
-    </main>
+    </div>
 
     <script src="script.js"></script>
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+
+            const inactive = 'px-4 py-2 rounded-md text-slate-400 hover:text-white text-sm font-medium transition-all';
+            const active   = 'px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium transition-all';
+            document.getElementById('tab-btn-dashboard').className = inactive;
+            document.getElementById('tab-btn-sessions').className  = inactive;
+            document.getElementById('tab-btn-' + tab).className    = active;
+
+            sessionStorage.setItem('rcp_active_tab', tab);
+        }
+
+        // Restore tab after page reload (e.g. after delete)
+        const saved = sessionStorage.getItem('rcp_active_tab');
+        if (saved) {
+            switchTab(saved);
+        } else if (window.location.hash === '#sessions') {
+            switchTab('sessions');
+        }
+    </script>
+
 </body>
 </html>
