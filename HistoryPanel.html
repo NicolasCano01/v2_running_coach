@@ -4,99 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>History - Running Coach Pro</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+    <script>
+        sessionStorage.setItem('rcp_active_tab', 'sessions');
+        window.location.replace('AnalyticsPanel.html');
+    </script>
 </head>
-<body class="flex flex-col min-h-screen">
-
-    <!-- Nav -->
-    <nav class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="flex items-center justify-between h-16">
-                <a href="index.html" class="flex items-center gap-2 font-bold text-xl text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                    RCP
-                </a>
-                <div class="flex items-center gap-1 bg-slate-900/50 p-1 rounded-lg">
-                    <a href="AnalyticsPanel.html" class="px-4 py-2 rounded-md text-slate-400 hover:text-white text-sm font-medium transition-colors">Analytics</a>
-                    <a href="HistoryPanel.html" class="px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-medium">History</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Content -->
-    <main class="flex-1 max-w-5xl mx-auto w-full p-4 md:p-8 relative">
-        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <div>
-                <h2 class="text-2xl font-bold text-white">Training Log</h2>
-                <p class="text-slate-400">Manage and track your sessions.</p>
-            </div>
-            <button id="openModalBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20 transition-all">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                Log Session
-            </button>
-        </header>
-
-        <!-- Session List Container -->
-        <div id="history-list" class="space-y-4">
-            <!-- Items injected by script.js -->
-        </div>
-    </main>
-
-    <!-- Add Session Modal -->
-    <div id="addSessionModal" class="modal hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="modal-content bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md shadow-2xl">
-            <div class="flex justify-between items-center p-5 border-b border-slate-700">
-                <h2 class="text-xl font-bold text-white">Log Session</h2>
-                <button id="closeModalBtn" class="text-slate-400 hover:text-white transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-            
-            <form id="sessionForm" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-slate-400 mb-1">Date</label>
-                    <input type="date" id="dateInput" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 outline-none" required>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-slate-400 mb-1">Type</label>
-                    <select id="typeInput" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 outline-none">
-                        <option value="Run">Run</option>
-                        <option value="Futsal">Futsal</option>
-                        <option value="Pedicab">Pedicab</option>
-                    </select>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-400 mb-1">Dist (km)</label>
-                        <input type="number" step="0.1" id="distInput" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 outline-none" required>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-400 mb-1">Time (min)</label>
-                        <input type="number" id="timeInput" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 outline-none" required>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-slate-400 mb-1">Intensity (RPE)</label>
-                    <input type="range" min="1" max="10" value="5" id="rpeInput" class="w-full accent-blue-500 h-2 bg-slate-700 rounded-lg appearance-none">
-                    <div class="flex justify-between text-xs text-slate-500 mt-2">
-                        <span>Easy</span>
-                        <span id="rpeValue" class="text-white font-bold text-lg">5</span>
-                        <span>Max</span>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition-colors mt-4 shadow-lg">
-                    Save Session
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
+<body></body>
 </html>
