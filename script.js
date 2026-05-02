@@ -30,10 +30,10 @@ function saveSession(session) {
 }
 
 function deleteSession(id) {
+    if (!confirm('Delete this session? This cannot be undone.')) return;
     const sessions = getSessions();
     const filtered = sessions.filter(s => s.id !== id);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
-    // Refresh the page or UI
     location.reload();
 }
 
@@ -101,9 +101,9 @@ function renderHistory() {
                 <div class="flex items-center gap-4 border-t md:border-t-0 border-slate-700 pt-3 md:pt-0">
                     <div class="md:text-right mr-4">
                         <p class="text-slate-500 text-xs uppercase">RPE</p>
-                        <p class="text-emerald-400 font-bold">${session.rpe}/10</p>
+                        <p class="${session.rpe <= 3 ? 'text-emerald-400' : session.rpe <= 6 ? 'text-amber-400' : 'text-rose-400'} font-bold">${session.rpe}/10</p>
                     </div>
-                    <button onclick="deleteSession('${session.id}')" class="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
+                    <button onclick="deleteSession('${session.id}')" class="p-3 text-slate-500 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                     </button>
                 </div>
@@ -124,8 +124,10 @@ function renderAnalytics() {
 
     // -- Stats Calculations --
     const totalDist = sessions.reduce((sum, s) => sum + Number(s.distance), 0);
-    const totalTime = sessions.reduce((sum, s) => sum + Number(s.duration), 0);
-    const avgPace = calculatePace(totalDist, totalTime);
+    const runSessions = sessions.filter(s => s.type === 'Run');
+    const runDist = runSessions.reduce((sum, s) => sum + Number(s.distance), 0);
+    const runTime = runSessions.reduce((sum, s) => sum + Number(s.duration), 0);
+    const avgPace = calculatePace(runDist, runTime);
 
     document.getElementById('stat-total-dist').textContent = totalDist.toFixed(1) + ' km';
     document.getElementById('stat-avg-pace').textContent = avgPace + ' /km';
